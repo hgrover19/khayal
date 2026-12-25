@@ -32,7 +32,7 @@ With no other setup, everything is saved in that browser only.
 
 **2. Vercel, for hosting**
 
-Import the repo at [vercel.com/new](https://vercel.com/new), add the same environment variables, and deploy.
+Import the repo at [vercel.com/new](https://vercel.com/new), add the same environment variables, and deploy. If you link Supabase through Vercel's integration, its two values are filled in for you.
 
 **3. Make it theirs**
 

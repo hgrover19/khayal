@@ -9,6 +9,8 @@ import { APP_NAME, APP_TAGLINE } from './app.config.ts'
 export default defineConfig(({ mode }) => {
   const isPreview = mode === 'preview'
   return {
+    // Only these reach the browser. Secret keys never start this way.
+    envPrefix: ['VITE_', 'NEXT_PUBLIC_SUPABASE_'],
     plugins: [
       react(),
       tailwindcss(),

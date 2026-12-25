@@ -1,8 +1,9 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { getEntries, mergeEntries, replaceEntries, setWelcomed, subscribe, type Entries } from './store'
 
-const url = import.meta.env.VITE_SUPABASE_URL as string | undefined
-const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string | undefined
+// Vercel's Supabase integration fills in the NEXT_PUBLIC_ names by itself.
+const url = (import.meta.env.VITE_SUPABASE_URL || import.meta.env.NEXT_PUBLIC_SUPABASE_URL) as string | undefined
+const key = (import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY || import.meta.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY) as string | undefined
 
 /** Without Supabase details the app still works fully, saving on this device only. */
 export const syncEnabled = Boolean(url && key)
