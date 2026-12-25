@@ -1,0 +1,124 @@
+@import 'tailwindcss';
+@import '@fontsource/baloo-2/latin-600.css';
+@import '@fontsource/baloo-2/latin-700.css';
+@import '@fontsource/mukta/latin-400.css';
+@import '@fontsource/mukta/latin-600.css';
+
+@theme {
+  --font-display: 'Baloo 2', system-ui, sans-serif;
+  --font-sans: 'Mukta', system-ui, sans-serif;
+
+  --color-cream: #fff5df;
+  --color-milk: #fffcf4;
+  --color-wheat: #f3e3c0;
+  --color-ink: #17382b;
+  --color-soft: #4c6457;
+  --color-marigold: #f6a821;
+  --color-genda: #df6f12;
+  --color-leaf: #1d5a41;
+  --color-peacock: #12707f;
+  --color-brinjal: #5a3560;
+
+  --radius-card: 28px;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    background: var(--color-cream);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 18px;
+    line-height: 1.45;
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+  button, [role='button'], [role='slider'] {
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  button:disabled {
+    cursor: default;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+  .on-dark :focus-visible,
+  .on-dark:focus-visible {
+    outline-color: #fff;
+  }
+  input, textarea {
+    font: inherit;
+    color: inherit;
+  }
+}
+
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 8px 22px;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.1;
+  transition: transform 120ms ease-out;
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+@utility field {
+  width: 100%;
+  min-height: 52px;
+  padding: 10px 16px;
+  border-radius: 16px;
+  background: var(--color-milk);
+  border: 2px solid var(--color-wheat);
+}
+
+@keyframes wave {
+  to {
+    transform: translateX(-120px);
+  }
+}
+.wave {
+  animation: wave 3.2s linear infinite;
+}
+
+/* A food's picture shrinking to make room. Only the drawing moves, so the page around it holds still. */
+@keyframes tuck {
+  from {
+    transform: translateY(16px) scale(2);
+  }
+}
+.tuck {
+  transform-origin: top left;
+  animation: tuck 200ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tuck,
+  .wave {
+    animation: none;
+  }
+  .btn {
+    transition: none;
+  }
+}
