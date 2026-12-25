@@ -581,15 +581,11 @@ test('a weight can be added for any date, followed over time and removed', async
 
 test('the welcome asks one thing at a time and uses every answer', async ({ page }) => {
   await page.goto('/')
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Welcome')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Welcome Asha')
   await page.getByRole('button', { name: 'Begin' }).click()
   const next = page.getByRole('button', { name: 'Next' })
   const title = (name: string) => expect(page.getByRole('heading', { name })).toBeFocused()
 
-  await title('What should we call you?')
-  await expect(next).toBeDisabled()
-  await page.getByLabel('Your name').fill('Asha')
-  await page.getByLabel('Your name').press('Enter')
   await title('What do you like to eat?')
   await page.getByRole('button', { name: 'Rajma' }).click()
   await next.click()
@@ -647,7 +643,6 @@ test('the welcome can be seen again without losing anything', async ({ page }) =
   await expect(page.getByRole('heading', { name: 'Welcome Asha' })).toBeVisible()
   await expect(page.getByText('with love from Ravi')).toBeVisible()
   await page.getByRole('button', { name: 'Begin' }).click()
-  // Her name is already known, so it goes straight to the food.
   await expect(page.getByRole('heading', { name: 'What do you like to eat?' })).toBeVisible()
   for (let i = 0; i < 6; i++) await page.getByRole('button', { name: 'Next' }).click()
   await page.getByRole('button', { name: 'Skip for now' }).click()
@@ -663,8 +658,7 @@ test('the welcome fits every screen, with or without motion', async ({ page }) =
   await expect(page.getByRole('button', { name: 'Begin' })).toBeVisible()
   await fits()
   await page.getByRole('button', { name: 'Begin' }).click()
-  await page.getByLabel('Your name').fill('Asha')
-  for (let i = 0; i < 7; i++) {
+  for (let i = 0; i < 6; i++) {
     await page.getByRole('button', { name: 'Next' }).click()
     await fits()
   }

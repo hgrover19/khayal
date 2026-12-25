@@ -23,7 +23,7 @@ const GIFT_NAME = ((import.meta.env.VITE_WELCOME_NAME as string | undefined) ?? 
 const GIFT_GREETING = ((import.meta.env.VITE_WELCOME_GREETING as string | undefined) ?? '').trim()
 const GIFT_FROM = ((import.meta.env.VITE_WELCOME_FROM as string | undefined) ?? '').trim()
 
-type StepId = 'welcome' | 'name' | 'foods' | keyof Goals | 'activities' | 'weight' | 'done'
+type StepId = 'welcome' | 'foods' | keyof Goals | 'activities' | 'weight' | 'done'
 
 const toggle = <T,>(list: T[], item: T) => (list.includes(item) ? list.filter((x) => x !== item) : [...list, item])
 
@@ -32,11 +32,10 @@ export function Onboarding({ today, onDone }: { today: DayKey; onDone: () => voi
   const saved = readProfile(useEntries())
   const [draft, setDraft] = useState<Profile>(() => ({ ...saved, name: GIFT_NAME || saved.name }))
   const [weight, setWeight] = useState('')
-  const [askName] = useState(!draft.name)
   const [index, setIndex] = useState(0)
   const heading = useRef<HTMLHeadingElement>(null)
 
-  const steps: StepId[] = ['welcome', ...(askName ? ['name' as const] : []), 'foods', 'protein', 'water', 'sleep', 'activities', 'moves', 'weight', 'done']
+  const steps: StepId[] = ['welcome', 'foods', 'protein', 'water', 'sleep', 'activities', 'moves', 'weight', 'done']
   const step = steps[index]
   const questions = steps.length - 2
   const kilos = Math.round(Number(weight.replace(',', '.')) * 10) / 10
@@ -62,10 +61,6 @@ export function Onboarding({ today, onDone }: { today: DayKey; onDone: () => voi
   if (step === 'done') return <Done name={draft.name} heading={heading} onBack={() => setIndex(index - 1)} onOpen={finish} />
 
   const screens: Record<Exclude<StepId, 'welcome' | 'done'>, { tone: string; title: string; hint: string; body: ReactNode; label?: string; blocked?: boolean }> = {
-    name: {
-      tone: 'bg-marigold text-ink', title: 'What should we call you?', hint: '', blocked: !draft.name.trim(),
-      body: <input id="first-name" aria-label="Your name" className="field min-h-16 text-[21px]" value={draft.name} autoComplete="given-name" enterKeyHint="next" maxLength={30} onChange={(e) => setDraft({ ...draft, name: e.target.value })} />,
-    },
     foods: {
       tone: TONES.protein, title: 'What do you like to eat?', hint: 'Tap as many as you like.',
       body: (
